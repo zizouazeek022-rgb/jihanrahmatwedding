@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wedding Of Jihan & Rahmat</title>
+
+<meta property="og:title" content="Wedding Of Jihan & Rahmat" />
+<meta property="og:description" content="Klik untuk membuka undangan" />
+<meta property="og:image" content="1.png" />
+
+<style>
+:root{
+  --gold:#c89b42;
+  --brown:#8f211b;
+  --cream:#fff7ed;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#0f0704;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x:hidden;
+  color:white;
+}
+body.lock{overflow:hidden}
+
+#preloader{
+  position:fixed;inset:0;z-index:20000;background:#120804;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+}
+.loader-ring{
+  width:50px;height:50px;border:3px solid rgba(255,255,255,.2);
+  border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.opening{
+  position:fixed;inset:0;z-index:9999;
+  background:
+    radial-gradient(circle at top,rgba(255,228,174,.22),transparent 45%),
+    linear-gradient(180deg,#2b1209,#080302);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:1.3s ease;
+}
+.opening.hide{opacity:0;transform:scale(1.08);pointer-events:none}
+.envelope{
+  width:min(82vw,410px);min-height:560px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(255,231,180,.35);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  backdrop-filter:blur(14px);
+  padding:34px 24px;text-align:center;
+  animation:floatCard 4s ease-in-out infinite;
+}
+.cover-logo{
+  width:130px;height:130px;border-radius:50%;object-fit:cover;
+  margin-bottom:20px;border:1px solid rgba(255,223,150,.55);
+  box-shadow:0 0 40px rgba(200,155,66,.25);
+}
+.envelope small{
+  display:block;color:#e5c17d;letter-spacing:3px;font-size:12px;margin-bottom:12px;
+}
+.envelope h1{
+  font-size:42px;line-height:1.05;font-weight:400;margin-bottom:12px;
+}
+.envelope p{color:#f1dfc7;font-size:16px;margin-bottom:24px}
+.open-btn{
+  border:none;border-radius:999px;padding:15px 34px;cursor:pointer;
+  background:linear-gradient(135deg,#fff5d6,#c89b42);
+  color:#4b1e0b;font-weight:700;font-size:15px;
+  box-shadow:0 12px 35px rgba(200,155,66,.28);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+
+.petals,.sparkles{
+  position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;
+}
+.petal,.sparkle{
+  position:absolute;top:-40px;opacity:.8;animation:fall linear infinite;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,.25));
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.stage{
+  width:min(100%,540px);
+  margin:0 auto;
+  background:#120804;
+  box-shadow:0 0 60px rgba(0,0,0,.6);
+}
+.section{
+  position:relative;
+  width:100%;
+  aspect-ratio:1215 / 2160;
+  overflow:hidden;
+  background:#f7efe4;
+}
+.section img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transform:translateY(55px) scale(.97);
+  filter:blur(6px);
+  transition:1.15s cubic-bezier(.2,.8,.2,1);
+}
+.section.show img{
+  opacity:1;transform:translateY(0) scale(1);filter:blur(0);
+}
+.section::after{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.2) 45%,transparent 70%);
+  transform:translateX(-120%);
+  opacity:0;
+}
+.section.show::after{
+  animation:shine 1.8s ease .25s;
+}
+@keyframes shine{
+  0%{opacity:0;transform:translateX(-120%)}
+  30%{opacity:.65}
+  100%{opacity:0;transform:translateX(120%)}
+}
+
+/* Floating buttons */
+.music-btn,.to-top{
+  position:fixed;right:18px;border:none;border-radius:50%;
+  width:54px;height:54px;background:rgba(255,250,238,.93);
+  color:#6b220f;font-size:22px;z-index:1000;cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.music-btn{bottom:18px}
+.to-top{bottom:82px;font-size:20px;display:none}
+.to-top.show{display:block}
+
+/* Countdown overlay on 2.png */
+.countdown-card{
+  position:absolute;
+  left:50%;
+  top:87%;
+  transform:translateX(-50%);
+  width:76%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  z-index:10;
+  opacity:0;
+  transition:.9s ease .5s;
+}
+.section.show .countdown-card{opacity:1;top:86.2%}
+.timebox{
+  background:rgba(128,31,25,.88);
+  color:#fff7ed;
+  border:1px solid rgba(255,230,180,.55);
+  border-radius:14px;
+  padding:8px 3px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.17);
+  backdrop-filter:blur(8px);
+}
+.timebox strong{display:block;font-size:18px;line-height:1}
+.timebox span{display:block;font-size:9px;margin-top:3px;letter-spacing:.5px}
+
+/* Clickable overlay helpers */
+.hotspot{
+  position:absolute;z-index:20;text-decoration:none;border-radius:18px;
+  outline:none;border:0;background:transparent;padding:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.hotspot.transparent{background:rgba(255,255,255,0)}
+.map-hotspot{left:21%;top:40%;width:58%;height:32%}
+.map-button{
+  left:29%;
+  top:80.2%;
+  width:42%;
+  height:5.4%;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,246,218,.97),rgba(200,155,66,.97));
+  color:#662016;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:800;font-size:13px;
+  letter-spacing:.2px;
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+  border:1px solid rgba(255,255,255,.65);
+  animation:softPulse 2.4s ease-in-out infinite;
+}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+.ig-woman{left:38%;top:38.7%;width:24%;height:10%}
+.ig-man{left:38%;top:76.4%;width:24%;height:10%}
+
+.copy-btn{
+  position:absolute;z-index:25;
+  left:54%;
+  width:25%;
+  height:3.6%;
+  border:none;border-radius:999px;
+  background:linear-gradient(135deg,#fff3cf,#c99a43);
+  color:#602016;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:800;font-size:12px;
+  letter-spacing:.15px;
+  box-shadow:0 6px 14px rgba(0,0,0,.13);
+  cursor:pointer;
+  animation:softPulse 2.5s ease-in-out infinite;
+}
+.copy-bri{top:36.4%}
+.copy-bca{top:59.4%}
+.copy-card-bri{left:14%;top:25.2%;width:72%;height:20.2%}
+.copy-card-bca{left:14%;top:46.9%;width:72%;height:20.2%}
+
+.toast{
+  position:fixed;
+  left:50%;bottom:95px;transform:translateX(-50%) translateY(20px);
+  background:rgba(20,8,3,.9);color:#fff;padding:12px 18px;border-radius:999px;
+  z-index:5000;font-family:Arial,sans-serif;font-size:13px;
+  opacity:0;pointer-events:none;transition:.35s ease;
+  border:1px solid rgba(255,221,160,.35);
+  backdrop-filter:blur(8px);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.hint{
+  position:absolute;z-index:30;left:50%;transform:translateX(-50%);
+  bottom:8%;font-family:Arial,sans-serif;font-size:11px;
+  color:#fff;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:999px;
+  backdrop-filter:blur(7px);opacity:0;transition:.8s ease .8s;
+}
+.section.show .hint{opacity:1}
+
+@media(max-width:430px){
+  .envelope h1{font-size:34px}
+  .countdown-card{width:82%;gap:5px}
+  .timebox{border-radius:11px;padding:6px 2px}
+  .timebox strong{font-size:15px}
+  .timebox span{font-size:8px}
+  .map-button{
+  left:29%;
+  top:80.2%;
+  width:42%;
+  height:5.4%;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,246,218,.97),rgba(200,155,66,.97));
+  color:#662016;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:800;font-size:13px;
+  letter-spacing:.2px;
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+  border:1px solid rgba(255,255,255,.65);
+  animation:softPulse 2.4s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body class="lock">
+
+<div id="preloader">
+  <div class="loader-ring"></div>
+  <div style="color:#e8c986;font-size:13px;letter-spacing:2px">LOADING INVITATION</div>
+</div>
+
+<div class="petals" id="petals"></div>
+<div class="sparkles" id="sparkles"></div>
+
+<div class="opening" id="opening">
+  <div class="envelope">
+    <img class="cover-logo" src="1.png" alt="Cover">
+    <small>WEDDING INVITATION</small>
+    <h1>Jihan<br>&<br>Rahmat</h1>
+    <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <button class="open-btn" onclick="openInvitation()">Buka Undangan</button>
+  </div>
+</div>
+
+<audio id="music" loop preload="auto">
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<main class="stage">
+  <section class="section" id="s1"><img src="1.png" alt="Opening"></section>
+
+  <section class="section" id="s2">
+    <img src="2.png" alt="Wedding Ceremony">
+    <div class="countdown-card" aria-label="Countdown pernikahan">
+      <div class="timebox"><strong id="d">00</strong><span>HARI</span></div>
+      <div class="timebox"><strong id="h">00</strong><span>JAM</span></div>
+      <div class="timebox"><strong id="m">00</strong><span>MENIT</span></div>
+      <div class="timebox"><strong id="s">00</strong><span>DETIK</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="s3"><img src="3.png" alt="Invitation"></section>
+  <section class="section" id="s4"><img src="4.png" alt="Welcome"></section>
+  <section class="section" id="s5"><img src="5.png" alt="Gallery"></section>
+
+  <section class="section" id="s6">
+    <img src="6.png" alt="Mempelai">
+    <a class="hotspot transparent ig-woman" href="https://www.instagram.com/jyhnbrlna_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram Jihan"></a>
+    <a class="hotspot transparent ig-man" href="https://www.instagram.com/sutanrjmudo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram Rahmat"></a>
+  </section>
+
+  <section class="section" id="s7">
+    <img src="7.png" alt="Detail Akad Nikah">
+    <a class="hotspot transparent map-hotspot" href="https://maps.app.goo.gl/KumZX5ErHXQd5Aum7" target="_blank" rel="noopener" aria-label="Lokasi Akad"></a>
+    <a class="hotspot map-button" href="https://maps.app.goo.gl/KumZX5ErHXQd5Aum7" target="_blank" rel="noopener">Buka Lokasi Akad</a>
+  </section>
+
+  <section class="section" id="s8">
+    <img src="8.png" alt="Detail Resepsi Pernikahan">
+    <a class="hotspot transparent map-hotspot" href="https://maps.app.goo.gl/HvaNhRw1LWGL2vVy5" target="_blank" rel="noopener" aria-label="Lokasi Resepsi"></a>
+    <a class="hotspot map-button" href="https://maps.app.goo.gl/HvaNhRw1LWGL2vVy5" target="_blank" rel="noopener">Buka Lokasi Resepsi</a>
+  </section>
+
+  <section class="section" id="s9">
+    <img src="9.png" alt="Wedding Gift">
+    <button class="copy-btn copy-bri" onclick="copyText('061701012439509','Nomor BRI berhasil disalin')">Salin BRI</button>
+    <button class="copy-btn copy-bca" onclick="copyText('8125147000','Nomor BCA berhasil disalin')">Salin BCA</button>
+    <button class="hotspot transparent copy-card-bri" onclick="copyText('061701012439509','Nomor BRI berhasil disalin')" aria-label="Salin rekening BRI"></button>
+    <button class="hotspot transparent copy-card-bca" onclick="copyText('8125147000','Nomor BCA berhasil disalin')" aria-label="Salin rekening BCA"></button>
+  </section>
+</main>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃</button>
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵</button>
+
+<div class="toast" id="toast">Berhasil disalin</div>
+
+<script>
+const music = document.getElementById('music');
+const opening = document.getElementById('opening');
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').style.display='none';
+  }, 700);
+});
+
+function openInvitation(){
+  document.body.classList.remove('lock');
+
+  music.volume = 0;
+  music.play().catch(()=>{});
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if(vol < .9){
+      vol += .05;
+      music.volume = Math.min(vol,.9);
+    } else {
+      clearInterval(fade);
+    }
+  }, 110);
+
+  opening.classList.add('hide');
+  setTimeout(()=>opening.style.display='none',1300);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    document.getElementById('musicBtn').textContent='🎵';
+  }else{
+    music.pause();
+    document.getElementById('musicBtn').textContent='🔇';
+  }
+}
+
+const sections = document.querySelectorAll('.section');
+function revealSections(){
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80) sec.classList.add('show');
+  });
+  document.getElementById('toTop').classList.toggle('show', window.scrollY > 800);
+}
+window.addEventListener('scroll', revealSections);
+revealSections();
+
+const targetDate = new Date("June 13, 2026 08:00:00 GMT+0700").getTime();
+function updateCountdown(){
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  if(distance <= 0){
+    document.getElementById('d').textContent='00';
+    document.getElementById('h').textContent='00';
+    document.getElementById('m').textContent='00';
+    document.getElementById('s').textContent='00';
+    return;
+  }
+
+  const days = Math.floor(distance/(1000*60*60*24));
+  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const mins = Math.floor((distance%(1000*60*60))/(1000*60));
+  const secs = Math.floor((distance%(1000*60))/1000);
+
+  document.getElementById('d').textContent=String(days).padStart(2,'0');
+  document.getElementById('h').textContent=String(hours).padStart(2,'0');
+  document.getElementById('m').textContent=String(mins).padStart(2,'0');
+  document.getElementById('s').textContent=String(secs).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+async function copyText(text, message){
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast(message);
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(message);
+  }
+}
+
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),1800);
+}
+
+const petals = document.getElementById('petals');
+for(let i=0;i<26;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent = Math.random() > .45 ? '❀' : '✦';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(6+Math.random()*9)+'s';
+  p.style.animationDelay=(-Math.random()*8)+'s';
+  p.style.fontSize=(12+Math.random()*18)+'px';
+  p.style.color = Math.random() > .5 ? '#f7dca0' : '#ffffff';
+  petals.appendChild(p);
+}
+</script>
+
+</body>
+</html>
